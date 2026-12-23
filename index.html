@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Patel Kesha Jaimin | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
     :root {
         --primary: #0f2942;
@@ -28,7 +31,7 @@
     }
 
     body {
-        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
         background-color: var(--bg);
         color: var(--text);
         line-height: 1.6;
@@ -36,7 +39,7 @@
     }
 
     h1, h2, h3, h4 {
-        font-family: 'Georgia', 'Times New Roman', serif;
+        font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
         color: var(--primary);
         line-height: 1.2;
     }
@@ -72,7 +75,7 @@
     }
 
     .nav-logo {
-        font-family: 'Georgia', 'Times New Roman', serif;
+        font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
         font-size: 1.25rem;
         font-weight: bold;
         color: var(--primary);
@@ -246,7 +249,7 @@
         font-size: 1.25rem;
         font-weight: bold;
         color: var(--primary);
-        font-family: 'Georgia', 'Times New Roman', serif;
+        font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
     }
 
     .role-date {
@@ -374,6 +377,56 @@
         width: 75%;
     }
 
+    /* Contact Section */
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .contact-card {
+        background: var(--white);
+        padding: 2rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        border-top: 3px solid var(--accent);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: block;
+        color: var(--text);
+    }
+
+    .contact-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+        color: var(--primary);
+    }
+
+    .contact-icon {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .contact-card h3 {
+        font-size: 1.05rem;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .contact-card p {
+        font-size: 0.95rem;
+        color: var(--text-light);
+        line-height: 1.6;
+    }
+
+    .contact-card strong {
+        color: var(--primary);
+        font-size: 1rem;
+    }
+
     /* Footer */
     footer {
         background-color: var(--primary);
@@ -396,7 +449,7 @@
     }
 
     .signature {
-        font-family: 'Georgia', 'Times New Roman', serif;
+        font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
         font-size: 1.25rem;
         color: var(--white);
         margin-top: 1rem;
@@ -476,6 +529,7 @@
             <li><a href="#education">Education</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#credentials">Credentials</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </div>
 </nav>
@@ -489,14 +543,14 @@
         
         <div class="hero-contact">
             <span>📍 C-1 51 Yoginagar, Dabhan Road, Kheda, Gujarat - 387320</span>
-            <span>📞 <strong>+91 9725670437</strong></span>
-            <span>✉️ patelkesha209@gmail.com | Keshap2009@icloud.com</span>
+            <span>📞 <a href="tel:+919725670437"><strong>+91 97256 70437</strong></a></span>
+            <span>✉️ <a href="mailto:patelkesha209@gmail.com">patelkesha209@gmail.com</a> | <a href="mailto:Keshap2009@icloud.com">Keshap2009@icloud.com</a></span>
             <span>🌐 Languages: English, Hindi, Gujarati</span>
         </div>
 
         <div>
             <a href="#experience" class="btn">View My Experience</a>
-            <a href="mailto:patelkesha209@gmail.com" class="btn btn-outline">Contact Me</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
         </div>
     </div>
     <div class="hero-image">
@@ -614,6 +668,40 @@
             </tr>
         </tbody>
     </table>
+</section>
+
+<!-- Contact Me -->
+<section id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="summary-text" style="margin-bottom: 0;">
+        I am available for opportunities in aviation, hospitality, and customer service. Feel free to reach out by phone or email — I respond promptly to all professional inquiries.
+    </p>
+    <div class="contact-grid">
+        <a href="tel:+919725670437" class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3>Call Me</h3>
+            <p><strong>+91 97256 70437</strong></p>
+            <p>Available Monday – Sunday</p>
+        </a>
+        <a href="mailto:patelkesha209@gmail.com?subject=Professional%20Inquiry" class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email — Primary</h3>
+            <p><strong>patelkesha209@gmail.com</strong></p>
+            <p>Click to compose an email</p>
+        </a>
+        <a href="mailto:Keshap2009@icloud.com?subject=Professional%20Inquiry" class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>Email — Secondary</h3>
+            <p><strong>Keshap2009@icloud.com</strong></p>
+            <p>Click to compose an email</p>
+        </a>
+        <a href="mailto:patelkesha209@gmail.com?cc=Keshap2009@icloud.com&subject=Professional%20Inquiry" class="contact-card">
+            <div class="contact-icon">📨</div>
+            <h3>Email Both Addresses</h3>
+            <p><strong>Send to both inboxes</strong></p>
+            <p>One message delivered to both emails</p>
+        </a>
+    </div>
 </section>
 
 <!-- Footer -->
