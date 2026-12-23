@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patel Kesha Jaimin | Portfolio</title>
+<style>
+    :root {
+        --primary: #0f2942;
+        --accent: #8b6f47;
+        --text: #334155;
+        --text-light: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --border: #e2e8f0;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        font-size: 16px;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        color: var(--primary);
+        line-height: 1.2;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: var(--accent);
+    }
+
+    /* Navigation */
+    nav {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+        padding: 1rem 0;
+    }
+
+    .nav-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav-logo {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: var(--primary);
+        letter-spacing: 1px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+        color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        min-height: 80vh;
+    }
+
+    .hero-content {
+        flex: 1;
+    }
+
+    .hero-greeting {
+        font-size: 1rem;
+        color: var(--accent);
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-name {
+        font-size: 3rem;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        font-size: 1.25rem;
+        color: var(--text-light);
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+    }
+
+    .hero-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+        color: var(--text);
+    }
+
+    .hero-contact strong {
+        color: var(--primary);
+    }
+
+    .btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        border: 2px solid var(--primary);
+    }
+
+    .btn:hover {
+        background-color: transparent;
+        color: var(--primary);
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        color: var(--primary);
+        margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    .hero-image {
+        flex-shrink: 0;
+    }
+
+    .hero-image img {
+        width: 280px;
+        height: 340px;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 12px;
+        border: 3px solid var(--primary);
+        box-shadow: var(--shadow-lg);
+        background-color: #f1f5f9;
+    }
+
+    /* Sections General */
+    section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+        font-weight: bold;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 0.5rem;
+        margin-bottom: 2rem;
+        display: inline-block;
+    }
+
+    /* About / Summary */
+    .summary-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--text);
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--accent);
+    }
+
+    /* Experience */
+    .experience-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.5rem;
+        border-left: 4px solid var(--primary);
+    }
+
+    .role-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .role-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: var(--primary);
+        font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    .role-date {
+        font-size: 0.9rem;
+        font-weight: bold;
+        color: var(--accent);
+        background: rgba(139, 111, 71, 0.1);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+    }
+
+    .experience-card ul {
+        padding-left: 1.25rem;
+        color: var(--text);
+    }
+
+    .experience-card li {
+        margin-bottom: 0.5rem;
+        line-height: 1.6;
+    }
+
+    /* Education & Skills Grid */
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .info-card {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+
+    .info-card .institution {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .info-card .score {
+        font-size: 0.9rem;
+        color: var(--text-light);
+    }
+
+    /* Skills */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .skill-item {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+    }
+
+    .skill-label {
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .skill-label::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: var(--accent);
+        border-radius: 50%;
+    }
+
+    .skill-value {
+        color: var(--text);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Credentials Table */
+    .credentials-table {
+        width: 100%;
+        background: var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border-collapse: collapse;
+    }
+
+    .credentials-table td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem;
+    }
+
+    .credentials-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .cred-label {
+        font-weight: bold;
+        color: var(--primary);
+        width: 25%;
+        background-color: rgba(15, 41, 66, 0.03);
+    }
+
+    .cred-value {
+        color: var(--text);
+        width: 25%;
+    }
+
+    .cred-value.full-width {
+        width: 75%;
+    }
+
+    /* Footer */
+    footer {
+        background-color: var(--primary);
+        color: rgba(255, 255, 255, 0.8);
+        padding: 3rem 1.5rem;
+        text-align: center;
+        margin-top: 4rem;
+    }
+
+    .footer-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .declaration {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .signature {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        font-size: 1.25rem;
+        color: var(--white);
+        margin-top: 1rem;
+    }
+
+    .footer-bottom {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.85rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero {
+            flex-direction: column-reverse;
+            text-align: center;
+            gap: 2rem;
+            min-height: auto;
+            padding-top: 2rem;
+        }
+
+        .hero-name {
+            font-size: 2.25rem;
+        }
+
+        .hero-contact {
+            align-items: center;
+        }
+
+        .nav-links {
+            display: none; /* Can be enhanced with a mobile hamburger menu */
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .role-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .credentials-table td {
+            display: block;
+            width: 100% !important;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .cred-label {
+            padding-bottom: 0.25rem;
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .cred-value {
+            padding-top: 0;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .credentials-table tr:last-child .cred-value {
+            border-bottom: none;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <div class="nav-logo">PATEL KESHA JAIMIN</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#credentials">Credentials</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-greeting">Welcome to my portfolio</div>
+        <h1 class="hero-name">Patel Kesha Jaimin</h1>
+        <p class="hero-title">Aviation | Hospitality | Customer Service Professional</p>
+        
+        <div class="hero-contact">
+            <span>📍 C-1 51 Yoginagar, Dabhan Road, Kheda, Gujarat - 387320</span>
+            <span>📞 <strong>+91 9725670437</strong></span>
+            <span>✉️ patelkesha209@gmail.com | Keshap2009@icloud.com</span>
+            <span>🌐 Languages: English, Hindi, Gujarati</span>
+        </div>
+
+        <div>
+            <a href="#experience" class="btn">View My Experience</a>
+            <a href="mailto:patelkesha209@gmail.com" class="btn btn-outline">Contact Me</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img 
+            src="https://lh3.googleusercontent.com/d/11_xt0krQ0qdNxoVOR5sdW31eyUHU0ASq" 
+            alt="Patel Kesha Jaimin" 
+            onerror="this.src='https://drive.google.com/uc?export=view&id=11_xt0krQ0qdNxoVOR5sdW31eyUHU0ASq'"
+        >
+    </div>
+</header>
+
+<!-- Professional Summary -->
+<section id="about">
+    <h2 class="section-title">Professional Summary</h2>
+    <p class="summary-text">
+        Customer-focused and result-oriented professional with hands-on experience in retail sales, customer service, floor operations, and store management. Skilled in achieving sales targets, building strong customer relationships, and ensuring excellent service experiences. A proactive team player with strong communication, problem-solving, and operational management skills, committed to contributing to organizational growth while continuously enhancing professional expertise.
+    </p>
+</section>
+
+<!-- Professional Experience -->
+<section id="experience">
+    <h2 class="section-title">Professional Experience</h2>
+    
+    <div class="experience-card">
+        <div class="role-header">
+            <span class="role-title">Style Advisor — Sunglass Hut</span>
+            <span class="role-date">24 June 2025 – Present</span>
+        </div>
+        <ul>
+            <li>Deliver exceptional customer service by understanding customer needs and recommending suitable products.</li>
+            <li>Achieve individual and store sales targets through effective selling techniques.</li>
+            <li>Build and maintain strong customer relationships to enhance customer satisfaction and loyalty.</li>
+            <li>Handle daily store operations, ensuring smooth workflow and operational efficiency.</li>
+            <li>Manage floor operations, including product displays, visual merchandising, and maintaining store standards.</li>
+            <li>Monitor stock availability and coordinate replenishment to ensure product availability.</li>
+            <li>Assist in billing, cash handling, and resolving customer queries professionally.</li>
+            <li>Collaborate with team members to ensure excellent customer experience and achieve business goals.</li>
+            <li>Follow company SOPs, safety guidelines, and operational policies.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Education & Qualifications -->
+<section id="education">
+    <h2 class="section-title">Education & Qualifications</h2>
+    <div class="grid-2">
+        <div class="info-card">
+            <h3>Certificate Courses</h3>
+            <div class="institution">Frankfinn Institute of Aviation</div>
+            <p class="score">Basic Aviation Safety & Security Awareness; Hospitality and Travel Tourism Management; Customer Relationship Management</p>
+            <p class="score" style="color: var(--accent); font-weight: bold; margin-top: 0.5rem;">Certified</p>
+        </div>
+        <div class="info-card">
+            <h3>Higher Secondary Examination (Sciences)</h3>
+            <div class="institution">Higher Secondary Examination Board</div>
+            <p class="score">2020 – 2022</p>
+            <p class="score" style="color: var(--accent); font-weight: bold; margin-top: 0.5rem;">Score: 80.11%</p>
+        </div>
+        <div class="info-card">
+            <h3>Secondary School Examination</h3>
+            <div class="institution">Gujarat Secondary Examination Board</div>
+            <p class="score">2019 – 2020</p>
+            <p class="score" style="color: var(--accent); font-weight: bold; margin-top: 0.5rem;">Score: 97.70%</p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills & Achievements -->
+<section id="skills">
+    <h2 class="section-title">Skills & Achievements</h2>
+    <div class="skills-grid">
+        <div class="skill-item">
+            <div class="skill-label">IT & Domain Software</div>
+            <div class="skill-value">Microsoft Office Suite (PowerPoint, Word, Excel), Amadeus (Travel & Reservation Management), Fidelio (Hotel Management & Operations).</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">Core Strengths</div>
+            <div class="skill-value">Efficient in high-pressure environments, team-oriented with a strong focus on customer service and operational efficiency, highly flexible with excellent attention to detail.</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">Honors & Achievements</div>
+            <div class="skill-value">Frankfinn Priority Membership Card: Recipient of Gold and Silver Priority Cards.</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">Languages Known</div>
+            <div class="skill-value">English (Professional Proficiency), Hindi (Medium Proficiency), Gujarati (Native Proficiency).</div>
+        </div>
+    </div>
+</section>
+
+<!-- Personal Details & Travel Credentials -->
+<section id="credentials">
+    <h2 class="section-title">Professional Credentials</h2>
+    <table class="credentials-table">
+        <tbody>
+            <tr>
+                <td class="cred-label">Father's Name</td>
+                <td class="cred-value">Patel Jaimin Gordhanbhai</td>
+                <td class="cred-label">Date of Birth</td>
+                <td class="cred-value">20/09/2003</td>
+            </tr>
+            <tr>
+                <td class="cred-label">Marital Status</td>
+                <td class="cred-value">Unmarried</td>
+                <td class="cred-label">Vaccination Status</td>
+                <td class="cred-value">Fully Vaccinated</td>
+            </tr>
+            <tr>
+                <td class="cred-label">Passport No.</td>
+                <td class="cred-value full-width" colspan="3">W2616456 (Valid Till: 04 Jul 2032)</td>
+            </tr>
+            <tr>
+                <td class="cred-label">Permanent Address</td>
+                <td class="cred-value full-width" colspan="3">C-1 51 Yoginagar, Dabhan Road, Dabhan Kheda, Gujarat - 387320</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <p class="declaration">
+            <strong>Declaration:</strong> I hereby declare that all the information given above is true and correct to the best of my knowledge.<br>
+            <strong>Reference:</strong> If required to cross-check with the current employer, please contact — the details of the concerned person will be shared upon request.
+        </p>
+        <div class="signature">
+            Patel Kesha Jaimin<br>
+            <span style="font-size: 0.9rem; font-weight: normal; opacity: 0.8;">Kheda, Gujarat</span>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Patel Kesha Jaimin. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
