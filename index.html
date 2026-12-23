@@ -515,6 +515,111 @@
             border-bottom: none;
         }
     }
+
+    /* Contact Popup */
+    .popup-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .popup-overlay.active {
+        display: flex;
+    }
+
+    .popup-box {
+        background: #ffffff;
+        border-radius: 16px;
+        max-width: 420px;
+        width: 100%;
+        padding: 2.5rem 2rem 2rem;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+        animation: popupIn 0.25s ease-out;
+    }
+
+    @keyframes popupIn {
+        from { opacity: 0; transform: translateY(20px) scale(0.97); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .popup-close {
+        position: absolute;
+        top: 0.75rem;
+        right: 1rem;
+        border: none;
+        background: transparent;
+        font-size: 1.5rem;
+        line-height: 1;
+        color: var(--text-light, #64748b);
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .popup-close:hover { color: var(--accent, #b08d2f); }
+
+    .popup-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        color: var(--primary, #0f2a43);
+        margin-bottom: 0.25rem;
+    }
+
+    .popup-subtitle {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-bottom: 1.5rem;
+    }
+
+    .popup-option {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        padding: 1rem 1.25rem;
+        margin-bottom: 0.9rem;
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: 12px;
+        background: #f8fafc;
+        text-decoration: none;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+    }
+
+    .popup-option:hover {
+        border-color: var(--accent, #b08d2f);
+        background: #fffdf5;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(15, 42, 67, 0.12);
+    }
+
+    .popup-option-icon {
+        font-size: 1.6rem;
+        flex-shrink: 0;
+    }
+
+    .popup-option strong {
+        display: block;
+        font-size: 1rem;
+        color: var(--primary, #0f2a43);
+    }
+
+    .popup-option span.popup-option-desc {
+        display: block;
+        font-size: 0.82rem;
+        color: #64748b;
+        margin-top: 2px;
+    }
 </style>
 </head>
 <body>
@@ -529,7 +634,7 @@
             <li><a href="#education">Education</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#credentials">Credentials</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" onclick="openContactPopup(); return false;">Contact</a></li>
         </ul>
     </div>
 </nav>
@@ -550,7 +655,7 @@
 
         <div>
             <a href="#experience" class="btn">View My Experience</a>
-            <a href="#contact" class="btn btn-outline">Contact Me</a>
+            <a href="#" class="btn btn-outline" onclick="openContactPopup(); return false;">Contact Me</a>
         </div>
     </div>
     <div class="hero-image">
@@ -683,18 +788,6 @@
             <p><strong>+91 97256 70437</strong></p>
             <p>Available Monday – Sunday</p>
         </a>
-        <a href="mailto:patelkesha209@gmail.com?subject=Professional%20Inquiry" class="contact-card">
-            <div class="contact-icon">✉️</div>
-            <h3>Email — Primary</h3>
-            <p><strong>patelkesha209@gmail.com</strong></p>
-            <p>Click to compose an email</p>
-        </a>
-        <a href="mailto:Keshap2009@icloud.com?subject=Professional%20Inquiry" class="contact-card">
-            <div class="contact-icon">✉️</div>
-            <h3>Email — Secondary</h3>
-            <p><strong>Keshap2009@icloud.com</strong></p>
-            <p>Click to compose an email</p>
-        </a>
         <a href="mailto:patelkesha209@gmail.com?cc=Keshap2009@icloud.com&subject=Professional%20Inquiry" class="contact-card">
             <div class="contact-icon">📨</div>
             <h3>Email Both Addresses</h3>
@@ -703,6 +796,29 @@
         </a>
     </div>
 </section>
+
+<!-- Contact Popup -->
+<div class="popup-overlay" id="contactPopup" onclick="if(event.target === this) closeContactPopup()">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <button class="popup-close" onclick="closeContactPopup()" aria-label="Close">&times;</button>
+        <h3 class="popup-title" id="popupTitle">Get In Touch</h3>
+        <p class="popup-subtitle">How would you like to reach me?</p>
+        <a href="tel:+919725670437" class="popup-option">
+            <span class="popup-option-icon">📞</span>
+            <span>
+                <strong>Call Me</strong>
+                <span class="popup-option-desc">+91 97256 70437</span>
+            </span>
+        </a>
+        <a href="mailto:patelkesha209@gmail.com?cc=Keshap2009@icloud.com&subject=Professional%20Inquiry" class="popup-option">
+            <span class="popup-option-icon">📨</span>
+            <span>
+                <strong>Email Me</strong>
+                <span class="popup-option-desc">One message delivered to both of my inboxes</span>
+            </span>
+        </a>
+    </div>
+</div>
 
 <!-- Footer -->
 <footer>
@@ -720,6 +836,23 @@
         </div>
     </div>
 </footer>
+
+<script>
+    function openContactPopup() {
+        document.getElementById('contactPopup').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactPopup() {
+        document.getElementById('contactPopup').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Close popup with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeContactPopup();
+    });
+</script>
 
 </body>
 </html>
